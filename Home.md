@@ -1,7 +1,7 @@
 # Welcome to the johncaps2 wiki!
 ## Python Q
 * Went over loops, conditionals, functions, printing, variables, and how to import plots and numbers
-'''python
+```python
 def lucky7(test_number):
   ''' check if the input number is equal to 7 '''
   if (test_number > 10):
@@ -16,4 +16,4 @@ def lucky7(test_number):
   else:
     print("incorrect - better luck next time")
     return 0
-'''
+```
