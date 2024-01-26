@@ -1,34 +1,46 @@
 # Main Goal
-In this lab, we covered a lot of material that was based off of the first week's review session. 
-## Overview
-## The first topic that we covered was python syntax and fixing simple errors that can come up in code. 
+In this lab, we covered a lot of material that was based off of the first week's review session. We wanted to do a clear recap of all the materials we discussed in the first week of class as well as building on it by implementing in some coding practice. 
+# Overview
+## Python Syntax - Fixing Errors in Code
+## Markdown - Writing Text in Python
+## Formatted Printing - Finding Print statements in Code, working on them to print certain terms
+## Lists - Learning how to call out terms in a list, organizing numbers
+## Loops - While and For Loops to run sequences
+## Conditionals - Trying to assess certain statements to print the correct statement
+## Functions - Coding in a function to convert feet to miles and testing it with input numbers
+## Plotting - Visually analyzing our data by plotting different graphs
+# Important Figures
 ```song = "Believer"
 artist = "Imagine Dragons"
 
-print (f"{song} is sung by \n\t {artist}")```
+print (f"{song} is sung by \n\t {artist}")
+
+```
 This is an example of a piece of code that we fixed; at first, the P in print was capitalized, which resulted in a syntax error that we had to fix. 
 
-## The second topic we looked at was the Markdown. Here, we wrote statements in text, made written lists and even listed some Kinematic equations. 
 
+These are examples of Kinematic Equations we wanted to type out into code. 
+```
 𝑉𝑓=𝑉𝑖+𝛼τ 
 Δ𝑥=𝑣𝑖τ+12α𝑡2 
-𝑉2𝑓=𝑉2𝑖+2αΔ𝑋
-
-## The third topic that we worked on was formatted printing, where we began to organize different print commands to show our answers in code. 
+𝑉2𝑓=𝑉2𝑖+2αΔx
+## Formatting Print Statements
+Here, we wanted to organize a print statement to generate a value for pi. 
 ``` 
 import numpy as np
 
-print(f"pi = {np.pi:.6}") ```
+print(f"pi = {np.pi:.6}") `
+``
 
-## The fourth topic we covered was lists. For this, we looked at Fibonacci's sequence to understand how to call certain terms and to print specific entries in a list. 
 
-## Make a list of two lists. Add to the first ``sub" list the following words: 'One', 'Two', 'Three'; add to the second list 1, 2, 3.
+## Making a List and Picking Certain items
 ```
 mylist1 = ['One','Two', 'Three']
 mylist2 = ('1', '2', '3')
-print(mylist1[1]) ```
+print(mylist1[1]) 
+```
 
-## The fifth topic we covered this lab was loops. We previously discussed the fundamentals of loops, but this class we got more practice problems for For and While loops. 
+The fifth topic we covered this lab was loops. We previously discussed the fundamentals of loops, but this class we got more practice problems for For and While loops. 
 ```
 total = 0
 
