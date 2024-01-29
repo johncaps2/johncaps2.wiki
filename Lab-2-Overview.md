@@ -1,4 +1,18 @@
-# Today, we will be covering all of the topics discussed, reviewed and concepts explored in our second lab. 
+# Goal
+### The goal of this lab was to practice plotting and data visualization in different ways.
+# Overview
+### Mainly, today we did a lot of plotting with matplotlib, and we incorporated several different types of graphs. We did a bar graph, a linear graph, a 3D Plot, a plot-line on a polar set of coordinates, a histogram, and we did scatter plots as well. 
+# Important Figures
+### Warm-Up Functions
+### Reading Data Files
+### Polar Plots
+### Displaying Images
+### Fitting a Straight Line to Data
+### Histogram
+### Multipanel Plot
+### 3D Plot
+### My Plot
+
 ## We started off with a warmup of functions with trying to produce a code that generates odd or even numbers only. 
 ```
 def oddeven(number):
@@ -80,6 +94,9 @@ uploaded = files.upload()
 myimage1 = image.imread("Screen Shot 2023-11-28 at 1.38.13 PM.png")
 plt.imshow(myimage1)
 ```
+
+
+
 ## Following this, we wanted to try and incorporate data from a file regarding the photoelectric effect, where we read in data, plotted a line of best fit, and then determined the values for the Work function and Planck's constant. 
 ```
 !wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
