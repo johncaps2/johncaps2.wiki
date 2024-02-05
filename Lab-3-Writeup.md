@@ -73,3 +73,4 @@ plt.plot(t_out8, n_nuclei_out8, 'r4', label='DT3')
 plt.plot(tline,yline, 'y>', label='Analytic Solution')
 plt.legend()
 ```
+![](<matplotlib.legend.Legend at 0x7dd45dd9a9e0>)
