@@ -181,6 +181,8 @@ plt.xlabel("Theta", fontsize = 4)
 plt.legend()
 plt.show()
 ```
+<img width="457" alt="Screen Shot 2024-02-07 at 4 18 46 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/cc42bc83-1f30-4054-acd9-ce58f905d318">
+
 ## We looked at a 3D plot, studied how it looks, and even gave it a new title!
 ```
 fig = plt.figure()
@@ -197,6 +199,8 @@ plt.plot(x,y,time)
 # add your title here!
 plt.title("Downwards Spiraling Staircase")
 ```
+<img width="326" alt="Screen Shot 2024-02-07 at 4 18 15 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/2f3b28f2-f36b-45e5-a38a-4b636010ec60">
+
 ## Finally, we went over to the Matplotlib website, where we picked out a graph design that we liked and incorporated our own style to make a unique plot. 
 ```
 person = ("Alec", "Brian", "John")
@@ -228,3 +232,4 @@ ax.set_ylim(0, 100)
 
 plt.show()
 ```
+<img width="522" alt="Screen Shot 2024-02-07 at 4 17 54 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/3a7d3fbc-2aa2-4d55-ba16-e2b7bbc7dc7c">
