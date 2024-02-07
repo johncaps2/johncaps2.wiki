@@ -75,3 +75,106 @@ plt.legend()
 ```
 <img width="462" alt="Screen Shot 2024-02-07 at 4 05 27 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/dc8af75e-8130-436e-959a-60d4191322bb">
 
+
+# Class Summary
+## Euler's Method and its Importance
+Euler's method is very important because it provides a simple and intuitive way to approximate solutions to differential equations, especially when analytical solutions are difficult or impossible to find. We simply start off with an initial value for a dependent variable, we derive it to find a change over time, we then multiply its derivative by the size of the time interval. After this we add this change to our initial value to get an approximation of how it affects the dependent variable at the end of the interval, and then we repeat. 
+## Complicated Forces
+We can implement Euler's Method very easily when trying to deal with complicated forces, such as velocity, time, acceleration, and air resistance. For these to work, we need to call a couple of different functions, which will initialize our parameters and calculate them to generate graphs we desire. The purpose of this is not only to gain a deeper understanding of the relations between air resistance vs. no resistance for our cyclist, but also the fact that we want to see how multiple values can change over time. 
+## Timestep
+While all functions were coded in to follow along with the colab, the timestep can make a critical difference for how accurate the results may be. By implementing a smaller dt value (0.1) for our no air resistance graph compared to the one that we used with air resistance (1), the first graph generates values that are more true to our equations.
+
+## Code for No Air Resistance
+```
+def acceleration(P,m,v):
+  a = P/(m*v)
+  return a
+def initialize(v0,tmax,dt):
+  nsteps = int(tmax/dt)
+  v = np.zeros(nsteps)
+  t = np.zeros(nsteps)
+  v[0] = v0
+  return t, v
+def calculate(t,v,dt,P,m):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acceleration(P,m,v[i-1]) * dt
+    t[i] = t[i-1] + dt
+  return t, v
+P = 400 # Watts
+m = 70 # kg
+v0 = 4 # m/s
+dt = 0.1 # s
+tmax = 200
+
+# call initialize and save output as t,v
+t, v = initialize(v0,tmax,dt)
+# call calculate, and save output as tnoair,vnoair
+tnoair, vnoair = calculate(t,v,dt,P,m)
+
+# plot velocity vs time with a line
+plt.plot(t, v, 'r-', label = "Velocity vs. Time")
+# be sure to label the x and y axes
+plt.xlabel("Velocity")
+plt.ylabel("Time")
+# include a legend and figure title
+plt.legend()
+plt.title("Class Graph")
+```
+
+<img width="450" alt="Screen Shot 2024-02-07 at 4 44 35 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/e6033c02-234d-4463-bf36-47fc29995cf6">
+
+## Code with Air Resistance
+```
+# your accel_resist function here
+def accel_resist(P,m,v,B2):
+  a = P/(m*v) - (B2/m)*v**2
+  return a
+# your calculate_resist function
+def calculate_resist(t,v,dt,P,m,B2):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + accel_resist(P,m,v[i-1],B2) * dt
+    t[i] = t[i-1] + dt
+  return t, v
+# set up variables
+
+P = 400
+m = 70
+v0 = 4
+dt = 1 
+tmax = 200
+rho = 1.225
+C = 0.5
+A = 0.33
+
+# calculate B2
+B2 = (1/2)*C*rho*A
+
+# call intialize, save output as t,v
+t, v = initialize(v0,tmax,dt)
+# calculate the Euler method with no air resistance
+# save output as tnoair, vnoair
+tnoair, vnoair = calculate(t,v,dt,P,m)
+# call intialize, save output as t,v
+t, v = initialize(v0,tmax,dt)
+# calculate the Euler method WITH air resistance
+# save output as tair, vair
+tair, vair = calculate_resist(t,v,dt,P,m,B2)
+
+###############################################################
+# PLOT YOUR RESULTS
+###############################################################
+
+# open a figure, and make your figure size (6,6)
+plt.figure(figsize = (6,6))
+# plot velocity with no air resistance vs time with a solid line
+plt.plot(tnoair, vnoair, 'y-', label = "No Air Resistance")
+# plot velocity with air resistance vs time with a dashed line
+plt.plot(tair, vair, 'g--', label = "Air Resistance")
+# be sure to label the x and y axes
+plt.xlabel("Velocity")
+plt.ylabel("Time")
+# include a legend and figure title
+plt.legend()
+plt.title("No Air Resistance vs. Air Resistance")
+```
+<img width="427" alt="Screen Shot 2024-02-07 at 4 45 31 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/da765086-a8e7-409a-9fb5-2071abc3f0ba">
