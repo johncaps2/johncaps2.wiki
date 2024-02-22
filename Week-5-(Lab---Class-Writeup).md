@@ -98,3 +98,231 @@ print(f" Our initial position value is {initial_pos:.3f}")
 initial_velocity = (position[1] - position[0]) / (time[1] - time[0])
 print(f" Our initial velocity is {initial_velocity:.3f}")
 ```
+
+## Lab 5: Part 2
+
+The first part of this lab was to code in a function that would calculate our acceleration values. We input our spring constant (k), our mass and the displacement we obtain from equilibrium; this will be done by using Hooke's law, and we return an acceleration value. 
+
+```
+def acceleration(k, m, dx):
+  """
+  description: This function is able to calculate the acceleration of our spring with our mass and displacement along with the spring constant.
+
+  parameters: Spring constant (k), mass (m), and the displacement from equilibrium (dx)
+
+  return: acceleration
+
+
+  """
+  # your code here
+  a = (-k/m)*dx
+
+  return a
+```
+We then go on to make separate position and velocity arrays, which we need to initialize and then calculate them. The purpose of these is to set up empty arrays that we can pass our values through once we are able to determine our given values, which will be given directly to the inputs we have. For our initialize function, we pass through the initial position and velocity, maximum time and a time stop dt. We in return will get separate arrays for time, position and velocity. It is important to note that for our position and velocity arrays, we have two initial conditions; position[0] = x0, and velocity[0] = v0.
+
+```
+def initialize(x0, v0, tmax, dt):
+  """
+  description: initialize parameters into empty arrays for time, position, velocity
+
+  parameters: x0, v0, tmax, dt
+
+  return: time, position, velocity
+
+
+  """
+  nsteps = int(tmax/dt)
+  time = np.zeros(nsteps)
+  position = np.zeros(nsteps)
+  velocity = np.zeros(nsteps)
+
+  position[0] = x0
+  velocity[0] = v0
+  return time, position, velocity
+```
+Next, we make a function to perform an Euler calculation for our arrays. We pass them through this function as inputs, and we also call on the amplitude, spring constant k, mass of the spring m, and a time stop dt for our inputs. We also bring back an old function that calculated the Single Harmonic Oscillator's position from the first part of the lab, using the equation for Harmonic motion. 
+```
+def calculate(time, position, velocity, A, k, m, dt):
+  """
+  description: Here, we want to calculate values for the time position and velocity arrays
+
+  parameters: time, position, velocity, k, m, dt
+
+  return: time, position, velocity
+  """
+
+  # your code here
+  omega = np.sqrt(k/m)
+  phi = 0.35
+
+  for i in range(1, len(time)):
+    position[i] = position[i-1] + velocity[i-1]*dt
+    velocity[i] = velocity[i-1] + acceleration(k, m, position[i-1])*dt
+    time[i] = time[i-1] + dt
+
+  return time, position, velocity
+
+def SHO_position(A, omega, phi, t):
+  position = A * np.cos((omega*t)-phi)
+  return position
+```
+Following these two functions, we can now pull together our functions and call them to display the effects of Harmonic motion. We have two lines of plot for this graph; the first one is a position vs. time graph, and the second one that we have shows our analytic solution against time. The purpose of having these two separate graph lines is to see the differences of the SHO analytic position as opposed to the calculated position. Note that we recall x0 and vx0 from calculated values for the initial position and velocity for the last three cells at the end of the first lab. 
+
+```
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 = 0.100
+vx0 = -0.074
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.1
+m = 0.1 # this mass is in kg
+k = 2.53
+# Enter the period you determined from Part 1
+T = 1.25
+
+# recall omega and phi
+omega = (np.pi*2)/T
+phi = 0.35
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = 5*T
+
+
+# call initialize
+time, position, velocity = initialize(x0, vx0, tmax, dt)
+
+print(position[0],A)
+# call calculate
+time, position, velocity = calculate(time, position, velocity, A, k, m, dt)
+
+# call the function above for our analytic solution
+analytic_solution = SHO_position(A, omega, phi, time)
+
+# plot position versus time
+# set the figure size to (8,6)
+plt.figure(figsize = (8,6))
+plt.plot(time,position,'b-', label = "Position")
+plt.plot(time,analytic_solution,'m-', label = "Analytic Solution")
+plt.xlabel("Time(s)")
+plt.ylabel("Position (m)")
+plt.legend()
+plt.title("Position v. Time Graph")
+
+```
+<img width="526" alt="Screen Shot 2024-02-22 at 12 03 55 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/661ac47a-9eba-41be-b08f-85876cee9ca0">
+
+Next, we move on to the conservation of energy, where we focus on our total mechanical energy of the mass that we obtain. This is given as the sum of the kinetic and potential energy that is given, and for a 1-D oscillator, the equation is as such: E = 0.5mv(x)^2 + 0.5kx^2. After we made an equation that defined the total energy, we plotted for our energy vs. time graph based on the Euler solution.
+
+1. When looking at our Euler solution, it did not conserve energy at all. Rather, the energy began to increase exponentially in Joules as time passed on. 
+2. I do not think that the Euler approach is directly a good way to model oscillatory motion. This is because the amplitude that we observed before would consistently increase over time, which would not allow our Euler function to run properly if energy should be conserved.
+
+```
+energy = 0.5*m*(velocity**2) + 0.5*k*(position**2)
+
+plt.figure(figsize = (8,6))
+plt.plot(time,energy,color = 'orange', label = 'Energy vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Energy (J)')
+plt.title("Energy vs. Time Graph")
+plt.legend()
+```
+<img width="526" alt="Screen Shot 2024-02-22 at 12 15 05 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/c6e631c1-8ad7-49d0-8783-3a05d3936824">
+
+The next segment of our lab is that we use the same calculate function that we had before, but instead we modify our approach by using the Euler-Cromer method. The difference here is that instead of subtracting the previous value of velocity[i] in our position array, we keep it as [i]. This small change allows for us to have a constant amplitude and to conserve energy as well.
+
+1. As mentioned above, the difference between the Euler and the Euler-Cromer method is that the Euler-Cromer method does not subtract the previous velocity value in its position array; it just passes through the same value. 
+2. The Euler-Cromer solution does in fact conserve energy. Unlike the Euler method, because that system has increasing numerical oscillations, that system increases in its total energy value; for our new Euler-Cromer solution, this is not the case, as passing through the current velocity value controls the energy of the system. 
+
+Below, we recall our calculate function by replicating it to our Euler-Cromer method, and we use the same function cell as well, but we modify this program to implement the Euler-Cromer method. 
+
+```
+# your euler_cromer_calculate
+
+def euler_cromer_calculate(time, position, velocity, A, k, m, dt):
+  """
+  description: the Euler-Cromer method will use the velocity values
+  at the beginning of our time interval to advance to a future solution without subtracting any previous values
+
+  parameters: time, position, velocity, A, k, m, dt
+
+  return: time, position, velocity arrays
+  """
+
+  for i in range(1, len(time)):
+    velocity[i] = velocity[i-1] + acceleration(k, m, position[i-1])*dt
+    position[i] = position[i-1] + velocity[i]*dt
+    time[i] = time[i-1] + dt
+
+  return time, position, velocity
+
+# copy your main function cell from above
+# call euler_cromer_calculate instead of calculate
+
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 = 0.100
+vx0 = -0.074
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A = 0.1
+m = 0.1 # this mass is in kg
+k = 2.53
+# Enter the period you determined from Part 1
+T = 1.25
+
+# recall omega and phi
+omega = (np.pi*2)/T
+phi = 0.35
+
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax = 5*T
+
+
+# call initialize
+time, position, velocity = initialize(x0, vx0, tmax, dt)
+
+print(position[0],A)
+# call calculate
+time1, position1, velocity1 = euler_cromer_calculate(time, position, velocity, A, k, m, dt)
+
+# call the function above for our analytic solution
+analytic_solution = SHO_position(A, omega, phi, time)
+
+
+```
+
+# Important Figures
+Now, we call in the final plot for our colab. We use a new energy vs. time for our Euler-Cromer solution, and we create a position vs. time graph for our position vs. time graph, and then a second line again for our analytic solution going against time. 
+
+```
+energy = 0.5*m*(velocity**2) + 0.5*k*(position**2)
+
+
+plt.figure(figsize = (8,6))
+plt.subplot(1,2,1)
+plt.plot(time1,energy,color = 'black', label = 'Energy vs. Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Energy (J)')
+plt.title("Energy vs. Time (Euler-Cromer) Graph")
+plt.legend()
+plt.ylim(-.1,.1)
+
+plt.subplot(1,2,2)
+plt.plot(time1,position1,color = 'green', label = 'New Position vs. Time')
+plt.plot(time,analytic_solution,'m-', label = "Analytic Solution")
+plt.xlabel('Time (s)')
+plt.ylabel('Position (m)')
+plt.title("Position vs. Time (Euler-Cromer) Graph")
+plt.legend()
+plt.ylim(-.1,.1)
+
+```
+<img width="490" alt="Screen Shot 2024-02-22 at 12 26 53 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/5e4c0f77-4d8e-455a-a155-338682ab6453">
