@@ -133,7 +133,8 @@ plt.show()
 ### Histogram
 
 Our next category was to develop a histogram that made 100 random values based off a Gaussian distribution, plotted the values in a histogram, and then observed the changes to the mean and standard deviation as we adjust the sample size. 
-### We deduced that when we altered the sample size, the mean drew closer to zero, and the Standard Deviation will draw closer to -1 and 1, resulting in a more normal distribution. 
+
+We deduced that when we altered the sample size, the mean drew closer to zero, and the Standard Deviation will draw closer to -1 and 1, resulting in a more normal distribution. 
 ```
 plt.figure(figsize=(8,6))
 
