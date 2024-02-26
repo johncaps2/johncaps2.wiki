@@ -4,16 +4,9 @@
 Mainly, today we did a lot of plotting with matplotlib, and we incorporated several different types of graphs. We did a bar graph, a linear graph, a 3D Plot, a plot-line on a polar set of coordinates, a histogram, and we did scatter plots as well. 
 # Important Figures
 ### Warm-Up Functions
-### Reading Data Files
-### Polar Plots
-### Displaying Images
-### Fitting a Straight Line to Data
-### Histogram
-### Multipanel Plot
-### 3D Plot
-### My Plot
 
-## We started off with a warmup of functions with trying to produce a code that generates odd or even numbers only. 
+
+We started off with a warmup of functions with trying to produce a code that generates odd or even numbers only. 
 ```
 def oddeven(number):
   try:
@@ -28,7 +21,9 @@ def oddeven(number):
 oddeven(9)
 oddeven(2)
 ```
-## We then moved on by reading a data file and plotting it. We did this for a magnitude vs. temperature graph, and marked where both little dwarves and giants were on the graph. 
+### Reading Data Files
+
+We then moved on by reading a data file and plotting it. We did this for a magnitude vs. temperature graph, and marked where both little dwarves and giants were on the graph. 
 ```
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
 !ls
@@ -70,7 +65,10 @@ plt.text(10000,15,"Here are the white dwarfs", fontsize = 6)
 # using plt.text()  (use help(plt.text) to learn how to use it.)
 plt.text(5000, 0, 'Here are the giants', fontsize = 6)
 ```
-## We moved onto a different type of plot next - Polar Plots. We generated a graph that had values in r and theta to make a line plot different radial angles. 
+
+### Polar Plots
+
+We moved onto a different type of plot next - Polar Plots. We generated a graph that had values in r and theta to make a line plot different radial angles. 
 ```
 r = np.array([0,2,200])
 # create an array of angles, theta, that is 2*np.pi*r
@@ -86,8 +84,12 @@ ax.grid(True)
 
 ax.set_title("A line plot on a polar axis", va='bottom')
 plt.show()
+
 ```
-## Our next task was to display an image. I picked one from my laptop that was myself playing in my last collegiate match against NDC.
+
+### Displaying Images
+
+Our next task was to display an image. I picked one from my laptop that was myself playing in my last collegiate match against NDC.
 ```
 from google.colab import files
 uploaded = files.upload()
@@ -96,8 +98,9 @@ plt.imshow(myimage1)
 ```
 
 
+### Fitting a Straight Line to Data
 
-## Following this, we wanted to try and incorporate data from a file regarding the photoelectric effect, where we read in data, plotted a line of best fit, and then determined the values for the Work function and Planck's constant. 
+Following this, we wanted to try and incorporate data from a file regarding the photoelectric effect, where we read in data, plotted a line of best fit, and then determined the values for the Work function and Planck's constant. 
 ```
 !wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
 
@@ -126,7 +129,10 @@ print(f"H is equal to {h}")
 print(f"Work is equal to {work_func}")
 plt.show()
 ```
-## Our next category was to develop a histogram that made 100 random values based off a Gaussian distribution, plotted the values in a histogram, and then observed the changes to the mean and standard deviation as we adjust the sample size. 
+
+### Histogram
+
+Our next category was to develop a histogram that made 100 random values based off a Gaussian distribution, plotted the values in a histogram, and then observed the changes to the mean and standard deviation as we adjust the sample size. 
 ### We deduced that when we altered the sample size, the mean drew closer to zero, and the Standard Deviation will draw closer to -1 and 1, resulting in a more normal distribution. 
 ```
 plt.figure(figsize=(8,6))
@@ -151,7 +157,9 @@ plt.axvline(-stdval, color = 'black', linestyle = '--')
 # once your figure is set, try increasing the sample size
 # what happens to the mean and std as the sample size increases?
 ```
-## Next, we created a multi-panel plot that consisted of four subplots - 2 columns and 2 rows. The first panel was Sin(theta) vs. theta, the second panel was Cos(theta) vs. theta, the third panel was Tan(theta) vs. theta, and the fourth panel consisted of all three trigonometric functions plotted together in one plane. 
+### Multipanel Plot
+
+Next, we created a multi-panel plot that consisted of four subplots - 2 columns and 2 rows. The first panel was Sin(theta) vs. theta, the second panel was Cos(theta) vs. theta, the third panel was Tan(theta) vs. theta, and the fourth panel consisted of all three trigonometric functions plotted together in one plane. 
 ```
 theta = np.linspace(0,2*np.pi, 100)
 plt.subplot(2,2,1)
@@ -183,7 +191,9 @@ plt.show()
 ```
 <img width="457" alt="Screen Shot 2024-02-07 at 4 18 46 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/cc42bc83-1f30-4054-acd9-ce58f905d318">
 
-## We looked at a 3D plot, studied how it looks, and even gave it a new title!
+### 3D Plot
+
+We looked at a 3D plot, studied how it looks, and even gave it a new title!
 ```
 fig = plt.figure()
 
@@ -201,7 +211,8 @@ plt.title("Downwards Spiraling Staircase")
 ```
 <img width="326" alt="Screen Shot 2024-02-07 at 4 18 15 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/2f3b28f2-f36b-45e5-a38a-4b636010ec60">
 
-## Finally, we went over to the Matplotlib website, where we picked out a graph design that we liked and incorporated our own style to make a unique plot. 
+### My Plot
+Finally, we went over to the Matplotlib website, where we picked out a graph design that we liked and incorporated our own style to make a unique plot. 
 ```
 person = ("Alec", "Brian", "John")
 pints_consumed = {
