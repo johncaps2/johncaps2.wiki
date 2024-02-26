@@ -1,7 +1,7 @@
 # Goal
 ### The goal of this lab was to practice plotting and data visualization in different ways.
 # Overview
-### Mainly, today we did a lot of plotting with matplotlib, and we incorporated several different types of graphs. We did a bar graph, a linear graph, a 3D Plot, a plot-line on a polar set of coordinates, a histogram, and we did scatter plots as well. 
+Mainly, today we did a lot of plotting with matplotlib, and we incorporated several different types of graphs. We did a bar graph, a linear graph, a 3D Plot, a plot-line on a polar set of coordinates, a histogram, and we did scatter plots as well. 
 # Important Figures
 ### Warm-Up Functions
 ### Reading Data Files
