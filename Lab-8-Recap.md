@@ -240,7 +240,7 @@ plt.xlabel("Frequency (Hz)")
 plt.ylabel("Amplitude")
 ```
 
-Based off the frequency spectra, one can infer firstly that a trumpet is louder and produces more notes that have higher intensities than a piano due to the larger amplitude values. While a piano only has one large peak around 500 Hz (with a peak of .9*e7), the trumpet has 2 large values with amplitudes greater than 1*e8. If they are playing the same note, based on my Fourier transform results I would have to say that they are playing note C4. This is somewhat audible, although it is fairly hard to hear.
+Based off the frequency spectra, one can infer firstly that a trumpet is louder and produces more notes that have higher intensities than a piano due to the larger amplitude values. While a piano only has one large peak around 500 Hz (with a peak of 0.9 x e7), the trumpet has 2 large values with amplitudes greater than 1 x e8. If they are playing the same note, based on my Fourier transform results I would have to say that they are playing note C4. This is somewhat audible, although it is fairly hard to hear.
 
 # Important Figures
 
