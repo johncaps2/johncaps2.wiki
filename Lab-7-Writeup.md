@@ -1,16 +1,17 @@
 # Goal
-The goal of this lab was to learn how to implement numerical integration in different ways. We want to make a function that is able to compute the trapezoidal method of integration. We do this so we can eventually create a plot for the Monte Carlo integration. 
+While there are a number of ways that we can implement numerical integration to estimate the values of integrals in a region for an approximation, the goal of this lab is to create a set of code that uses the trapezoidal method of integration. We want to do this, because at the end of the lab we desire to create a plot that resembles the Monte Carlo integration. The Monte Carlo integration is a style of numerical integration used with random numbers in a definite integral, where in this case we aim to show the amount of dots that go below and above our curve, which we will observe later on. 
 # Overview
-The first part of this lab was to implement the trapezoidal integration method. We use x and y arrays as our inputs (with the x values spanning from minimum to maximum), and then we use a for loop with a range from 1 to all of our x values, where we can then calculate our (increasing, implementing) Area. 
+The first part of this lab was to implement the trapezoidal integration method. We use x and y arrays as our inputs (with the x values spanning from minimum to maximum), and then we use a for loop with a range from 1 to all of our x values, where we can then calculate our (increasing, implementing) Area. We want to be able to return an integral of f(x) here for the trapezoidal method that gives values that are between the xmin and xmax, which we can later use when calculating the area values we need.
 ```
 def trap(x,y):
   A = 0
   for i in range(1, len(x)):
-    A += 1/2*(y[i] + y[i-1])*(x[i-1] - x[i])
+    A += 1/2*(y[i] + y[i-1])*(x[i] - x[i-1])
 
   return A
 ```
-The second part of this lab was to calculate the area of a semicircle. 
+The second part of this lab was to calculate the area of a semicircle. We previously came up with an assumption and equations for the area of a half circle frmo using the trapezoidal method, but we can observe the equations for a circle that we need here. 
+
 The equation that denotes the radius of a circle is seen below, but we also modify this by trying to solve for y through substituting a value of 2 for the radius. 
 
 <img width="79" alt="Screen Shot 2024-03-13 at 10 27 09 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/3b535b9e-31bb-49e8-8f40-5270d03c97cf">
@@ -179,6 +180,6 @@ print(f"This is my calculated area value using my mcintegrate function, {areaVal
 
 
 # Important Figures
-This is my Monte Carlo integration function. The calculated area frmo my trap function was -6.2829746, and the area from the mcintegrate function was 6.032.
+This is my Monte Carlo integration function. The calculated area from my trap function was -6.2829746, and the area from the mcintegrate function was 6.032.
 
 <img width="454" alt="Screen Shot 2024-03-13 at 11 13 34 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/48635fab-27e8-4530-8007-21ce22a0a200">
