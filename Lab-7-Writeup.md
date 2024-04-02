@@ -79,7 +79,7 @@ percent_error = abs(actual1 + gauss1)/actual1 * 100
 print(f'The percent error is {percent_error:.4f}')
 ```
 
-From here, we also set up the integral to repeat this last step, but we do so with sigma values of 2 and 3. We use the actual values of the normal distribution of 0.954 and 0.997 respectively, and we also computed values for our percent error as well. 
+From here, we also set up the integral to repeat this last step, but we do so with sigma values of 2 and 3. We use the actual values of the normal distribution of 0.954 and 0.997 respectively, and we also computed values for our percent error as well. These values are accurate in the sense that when comparing to the empirical rule, the accepted approximations of sigma values based on how many standard deviations away they are are (in order: 1 SD; 68%, 2 SD; 95%, and 3 SD; 99.7%). 
 
 ```
 sigma = 2
@@ -109,7 +109,7 @@ percent_error = abs(actual3 + gauss3)/actual3 * 100
 print(f'The percent error is {percent_error:.4f}')
 ```
 
-The fourth part of the lab is to use Python built in functions to complete the integration that we have been working on. We use the scipy.integrate.trapezoid function and call upon our mycircle and mygauss functions to generate values that we need. The value of our integration that we calculated from the scipy function was 6.276, and the value of the mygauss was 0.683. 
+The fourth part of the lab is to use Python built in functions to complete the integration that we have been working on. We use the scipy.integrate.trapezoid function and call upon our mycircle and mygauss functions to generate values that we need. For the x values for these integration methods, we use a linspace value that takes a range of 100 numbers from -2 to 2 for both mycircle and mygauss functions; for the y values in the trapnum integration we call our mycircle function (set x_values, r=2), and then for our gaussnum integration we call our mygauss function (with inputs of x, mean, sigma) - sigma is defined as 1, and the mean is 0 - from here, we are able to call our code to get integration values. The value of our integration that we calculated from the scipy function was 6.276, and the value of the mygauss was 0.683. 
 
 ```
 # import scipy.integrate.trapezoid
@@ -180,6 +180,6 @@ print(f"This is my calculated area value using my mcintegrate function, {areaVal
 
 
 # Important Figures
-This is my Monte Carlo integration function. The calculated area from my trap function was -6.2829746, and the area from the mcintegrate function was 6.032.
+This is my Monte Carlo integration function. The calculated area from my trap function was -6.2829746, and the area from the mcintegrate function was 6.032. Here, we can observe how important this graph is to observe because we have a set amount of values that are printed above the graph and values that are below our curve. 
 
 <img width="454" alt="Screen Shot 2024-03-13 at 11 13 34 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/48635fab-27e8-4530-8007-21ce22a0a200">
