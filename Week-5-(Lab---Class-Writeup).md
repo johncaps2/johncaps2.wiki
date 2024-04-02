@@ -300,7 +300,7 @@ analytic_solution = SHO_position(A, omega, phi, time)
 ```
 
 # Important Figures
-Now, we call in the final plot for our colab. We use a new energy vs. time for our Euler-Cromer solution, and we create a position vs. time graph for our position vs. time graph, and then a second line again for our analytic solution going against time. 
+Now, we call in the final plot for our colab. We use a new energy vs. time for our Euler-Cromer solution, and we create a position vs. time graph for our position vs. time graph, and then a second line again for our analytic solution going against time. This graph is important because we are able to interpret the differences that occur between both plots for how the amplitude and modes vary between the two graphs.
 
 ```
 energy = 0.5*m*(velocity**2) + 0.5*k*(position**2)
