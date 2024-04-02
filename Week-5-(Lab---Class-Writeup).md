@@ -1,11 +1,11 @@
 # Goal
-The goal of this lab was to observe the behavior at work for Simple Harmonics, to import a set of data (following our procedure to collect it) for calculating the position of a mass that oscillates on a spring as well as making a function of time to study our analytical solution that gets presented as well. 
+The goal of this lab was to observe the behavior at work for Simple Harmonics, to import a set of data (following our procedure to collect it) to be able to calculate the position of a mass that oscillates on a spring. We also want to generate a function of time to study our analytical solution that gets presented as well. 
 # Overview
 This week, we started with an introduction to a Simple Harmonic Oscillator. This is an object that uses Hooke's law to describe the spring behavior, which states that Fs = -kx. We divided the lab portion into two parts, with the first part being covered below:
 
 ## Lab 5: Part 1
 
-With the table below, we can observe each individual factor for the equation of the mass on a harmonic spring, its significance and how they relate to this equation. 
+With the table below, we can observe each individual factor for the equation of the mass on a harmonic spring, its significance and how they relate to this equation. This is important because it gives us clarity for how to approach our SHM solution and a way to generate the values we want to interpret due to this motion. 
 
 
 <img width="358" alt="Screen Shot 2024-02-21 at 12 59 37 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/c9db5c11-0e9d-444d-8573-51009d6f46b0"> 
