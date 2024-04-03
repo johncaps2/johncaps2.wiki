@@ -11,7 +11,7 @@ With the table below, we can observe each individual factor for the equation of 
 <img width="358" alt="Screen Shot 2024-02-21 at 12 59 37 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/c9db5c11-0e9d-444d-8573-51009d6f46b0"> 
 
 
-In the first portion of this lab, our group set up a ring stand that had a mass oscillating vertically to capture its motion and how its position changed over the trials. Pictured below is our ring stand, as well as a procedure that outlines our steps taken to ensure we followed the experiment to the best of our ability. 
+In the first portion of this lab, our group set up a ring stand that had a mass oscillating vertically to capture its motion and how its position changed over the trials. We assembled our ring stand to be set on our table with a motion detector below it to observe the motion of the mass falling vertically on the spring. Pictured below is our ring stand, as well as a procedure that outlines our steps taken to ensure we followed the experiment to the best of our ability. 
 
 <img width="402" alt="Screen Shot 2024-02-19 at 4 02 29 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/29d8951e-392f-471f-83cd-e86b3c827df5">
 
@@ -22,7 +22,7 @@ In the first portion of this lab, our group set up a ring stand that had a mass 
 3. Hold the weight down to feel tension in the spring, and release it. Upon its release, collect the data to our sensor.
 4. Ensure the data and graph look correct, then share it with the group and evaluate.
 
-In the second segment of this lab, we just upload all of the data that we have collected at this point into the colab, where we can break it down and start to analyze it. This is the code used to bring our data into the experiment below.
+In the second segment of this lab, we just upload all of the data that we have collected at this point into the colab, where we can break it down and start to analyze it. This is important because it lists our data file in a way that we can see the time, position and acceleration in the cell below it for 100 values. This is the code used to bring our data into the experiment below as well as the table that displays a portion of the dat set from the csv-export file. 
 
 ```python
 from google.colab import files
@@ -36,7 +36,12 @@ for fn in uploaded.keys():
 from astropy.table import Table
 data = Table.read("csv-export.csv")
 print(data)
+```
+<img width="457" alt="Screen Shot 2024-04-03 at 6 18 28 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/88d52841-b9b1-4045-b54d-ee26f906dd3c">
 
+
+
+```python
 time = data['Data Set 1:Time(s)']
 position = data['Data Set 1:Position(m)']
 
@@ -57,7 +62,7 @@ plt.show()
 ```
 <img width="418" alt="Screen Shot 2024-02-21 at 1 11 19 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/c4453cc1-6e53-4cb2-bfed-598e378a723e">
 
-Now that we have our original position/time plot, we can now estimate the amplitude and period of our motion below. We selected our values based on the graph's behavior and how large the amplitude spanned (as well as the duration of the period from trough to trough). We also needed to calculate our angular frequency (omega) from the value of our period, and all are shown below.
+Now that we have our original position/time plot, we can now estimate the amplitude and period of our motion below. We selected our values based on the graph's behavior and how large the amplitude spanned (as well as the duration of the period from trough to trough). We estimated that the amplitude that should be selected is 0.1, as this is the length of the wave from its peak to the centerline. Our period is also 1.25 seconds as this is the amount of time our wave fully completed one wavelength in across our graph. We also needed to calculate our angular frequency (omega) from the value of our period, and all are shown below.
 
 ```python
 A = 0.1 # amplitude in m
@@ -66,7 +71,8 @@ omega = (2*np.pi)/T
 phi= 0.35
 ```
 
-Following this, we have to establish a new function that can plot our analytic solution (which runs through old code as well) by calling on new parameters for the amplitude and trough. From here, we also go on to plot this graph below with our analytic solution. 
+Following this, we have to establish a new function that can plot our analytic solution (which runs through old code as well) by calling on new parameters for the amplitude and trough. The new function that we make is important as it brings the SHO equation into our code by setting it equal to the position of our mass that we have been plotting. From here, we can set up two different plots: one plot with time against our analytic solution (which calls the SHO function with set values), and a plot with time going against position_value, which we previously set equal to the mean position values minus the position values from our data set. 
+
 python
 ```
 def SHO(A, omega, phi, t):
@@ -84,6 +90,8 @@ plt.title("Mean Position v. Time with Analytic Solution")
 
 <img width="439" alt="Screen Shot 2024-02-21 at 1 20 10 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/b06e18a9-36a2-4a40-a3f6-8766d99cf2b3">
 
+This graph, as previously stated, is important because it displays the analytic solution that we have called from our code with its given values to fill in the SHO equation, as well as highlighting data points that match and sit on the analytic solution line. Through overplotting our data, we can see that our solution is indicative of that of good SHM motion, as this wave exhibits good motion. 
+
 After we create our new plots, we now can calculate our spring constant and initial conditions. 
 
 ```python
@@ -99,9 +107,14 @@ initial_velocity = (position[1] - position[0]) / (time[1] - time[0])
 print(f" Our initial velocity is {initial_velocity:.3f}")
 ```
 
-## Lab 5: Part 2
+I was able to print these solutions out by setting the mass value to 100 grams, and then plugging it into the relation for a spring constant to determine the value of K, which is 2.53. The initial position value was calculated by calling the first value of our position_value function, which is 0.1. This value makes sense as it is the starting point for the SHM graph we saw previously. The initial velocity value was taken from firstly subtracting the initial position value from the second one, and then dividing this difference by the difference of the second and first time values from our list. Our initial velocity was -0.074 m/s. 
 
-The first part of this lab was to code in a function that would calculate our acceleration values. We input our spring constant (k), our mass and the displacement we obtain from equilibrium; this will be done by using Hooke's law, and we return an acceleration value. 
+
+
+## Lab 5: Part 2
+For the second part of the fifth lab, we wanted to touch up on SHM again, but we now want to incorporate the Euler Method to interpret how it can affect our data. The Euler Method is significant because it allows us to approximate the values from our different functions and advance these terms in increasing sequences so we can create approximations based off of the data we receive, collect and display. 
+
+The first part of this lab was to code in a function that would calculate our acceleration values. We input our spring constant (k), our mass and the displacement value that we obtain from equilibrium. We create this function based off of Hooke's law, which states that the acceleration is equal to (-k/m)*dx.
 
 ```python
 def acceleration(k, m, dx):
@@ -119,7 +132,8 @@ def acceleration(k, m, dx):
 
   return a
 ```
-We then go on to make separate position and velocity arrays, which we need to initialize and then calculate them. The purpose of these is to set up empty arrays that we can pass our values through once we are able to determine our given values, which will be given directly to the inputs we have. For our initialize function, we pass through the initial position and velocity, maximum time and a time stop dt. We in return will get separate arrays for time, position and velocity. It is important to note that for our position and velocity arrays, we have two initial conditions; position[0] = x0, and velocity[0] = v0.
+
+We then go on to make separate position and velocity arrays, which we need to initialize and then calculate them. The purpose of these is to set up empty arrays that we can pass our values through once we are able to determine our given values, which will be given directly to the inputs we have. We generate these empty arrays by setting each value we call back equal to np.zeros(nsteps). For our initialize function, we pass through the initial position and velocity, maximum time and a time stop dt. We in return will get separate arrays for time, position and velocity. It is important to note that for our position and velocity arrays, we have two initial conditions; position[0] = x0, and velocity[0] = v0.
 
 ```python
 def initialize(x0, v0, tmax, dt):
@@ -141,7 +155,8 @@ def initialize(x0, v0, tmax, dt):
   velocity[0] = v0
   return time, position, velocity
 ```
-Next, we make a function to perform an Euler calculation for our arrays. We pass them through this function as inputs, and we also call on the amplitude, spring constant k, mass of the spring m, and a time stop dt for our inputs. We also bring back an old function that calculated the Single Harmonic Oscillator's position from the first part of the lab, using the equation for Harmonic motion. 
+
+Next, we make a function to perform an Euler calculation for our arrays. We pass all of the previously created arrays from the initialize function as inputs, and we also call on the amplitude, spring constant k, mass of the spring m, and a time stop dt for our inputs. We also bring back an old function that calculated the Single Harmonic Oscillator's position from the first part of the lab, using the equation for Harmonic motion. This equation that we recall is simply the formula that is used for SHM. 
 
 ```python
 def calculate(time, position, velocity, A, k, m, dt):
@@ -169,7 +184,7 @@ def SHO_position(A, omega, phi, t):
   return position
 ```
 
-Following these two functions, we can now pull together our functions and call them to display the effects of Harmonic motion. We have two lines of plot for this graph; the first one is a position vs. time graph, and the second one that we have shows our analytic solution against time. The purpose of having these two separate graph lines is to see the differences of the SHO analytic position as opposed to the calculated position. Note that we recall x0 and vx0 from calculated values for the initial position and velocity for the last three cells at the end of the first lab. 
+Following these two functions, we can now pull together our functions and call them to display the effects of Harmonic motion. This is where we make the main part of our program where we want to display our position values and analytic solution that models the SHM motion that is performed from a mass on a spring. We have two lines of plot for this graph; the first one is a position vs. time graph, and the second one that we have shows our analytic solution against time. The purpose of having these two separate graph lines is to see the differences of the SHO analytic position as opposed to the calculated position. Note that we recall x0 and vx0 from calculated values for the initial position and velocity for the last three cells at the end of the first lab. 
 
 ```python
 # define the values for the initial position and velocity
@@ -216,11 +231,15 @@ plt.legend()
 plt.title("Position v. Time Graph")
 
 ```
+
 <img width="526" alt="Screen Shot 2024-02-22 at 12 03 55 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/661ac47a-9eba-41be-b08f-85876cee9ca0">
+
+From this plot, we can see that they initially seem to have somewhat similar wavelengths up to approximately 2 seconds, and then we see that the position values increase with its wavelength, which is due to it consisting of the Euler Method, which makes it difficult to conserve its amplitude due to how it advances the position values to increase over time. In our analytic solution, we see that energy is maintained and we have consistent, even motion throughout its wavelengths. 
 
 Next, we move on to the conservation of energy, where we focus on our total mechanical energy of the mass that we obtain. This is given as the sum of the kinetic and potential energy that is given, and for a 1-D oscillator, the equation is as such: E = 0.5mv(x)^2 + 0.5kx^2. After we made an equation that defined the total energy, we plotted for our energy vs. time graph based on the Euler solution.
 
-1. When looking at our Euler solution, it did not conserve energy at all. Rather, the energy began to increase exponentially in Joules as time passed on. 
+1. When looking at our Euler solution, it did not conserve energy at all. Rather, the energy began to increase exponentially in Joules as time passed on. This is what caused our graph to have an increasing amplitude, resulting in it becoming at least twice the size of the amplitude from our analytic solution. 
+
 2. I do not think that the Euler approach is directly a good way to model oscillatory motion. This is because the amplitude that we observed before would consistently increase over time, which would not allow our Euler function to run properly if energy should be conserved.
 
 ```python
@@ -235,9 +254,13 @@ plt.legend()
 ```
 <img width="526" alt="Screen Shot 2024-02-22 at 12 15 05 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/c6e631c1-8ad7-49d0-8783-3a05d3936824">
 
+From our figure, we get a concave up parabola that shows an increase in the energy over time for our energy equation, which is consistent to that of the energy equation we established. 
+
+
 The next segment of our lab is that we use the same calculate function that we had before, but instead we modify our approach by using the Euler-Cromer method. The difference here is that instead of subtracting the previous value of velocity[i] in our position array, we keep it as [i]. This small change allows for us to have a constant amplitude and to conserve energy as well.
 
 1. As mentioned above, the difference between the Euler and the Euler-Cromer method is that the Euler-Cromer method does not subtract the previous velocity value in its position array; it just passes through the same value. 
+
 2. The Euler-Cromer solution does in fact conserve energy. Unlike the Euler method, because that system has increasing numerical oscillations, that system increases in its total energy value; for our new Euler-Cromer solution, this is not the case, as passing through the current velocity value controls the energy of the system. 
 
 Below, we recall our calculate function by replicating it to our Euler-Cromer method, and we use the same function cell as well, but we modify this program to implement the Euler-Cromer method. 
@@ -328,3 +351,5 @@ plt.ylim(-.1,.1)
 
 ```
 <img width="490" alt="Screen Shot 2024-02-22 at 12 26 53 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/5e4c0f77-4d8e-455a-a155-338682ab6453">
+
+These graphs are very important as they display how the new function we have created affected our data. For the energy vs. time graph, instead of having a parabolic motion that is set by its equation, it now has a wavelength with a minute amplitude of approximately 0.01. As for the position vs. time graph that was modified by the Euler-Cromer method, we see that the updated position vs. time graph as well as the analytic solution are near identical. While they are slightly off, the Euler Cromer method contains the energy of both of these solutions, which leads to the amplitudes staying conserved, allowing our solutions to contain SH motion. 
