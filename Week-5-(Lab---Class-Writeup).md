@@ -1,5 +1,5 @@
 # Goal
-The goal of this lab was to observe the behavior at work for Simple Harmonics, to import a set of data (following our procedure to collect it) to be able to calculate the position of a mass that oscillates on a spring. We also want to generate a function of time to study our analytical solution that gets presented as well. 
+The goal of this lab was to observe the behavior at work for Simple Harmonics, to import a set of data (following our procedure to collect it) to be able to calculate the position of a mass that oscillates on a spring. Simple Harmonic Motion is when an object is subjected to a restoring force that is equal to the magnitude of the initial motion in one direction. There is an equation for special cases where a force may be subjected to a spring force, which we will use later on. We also want to generate a function of time to study our analytical solution that gets presented as well so that we can learn how our setup can be interpreted for its position, amplitude, and other important variables over time. 
 # Overview
 This week, we started with an introduction to a Simple Harmonic Oscillator. This is an object that uses Hooke's law to describe the spring behavior, which states that Fs = -kx. We divided the lab portion into two parts, with the first part being covered below:
 
@@ -24,7 +24,7 @@ In the first portion of this lab, our group set up a ring stand that had a mass 
 
 In the second segment of this lab, we just upload all of the data that we have collected at this point into the colab, where we can break it down and start to analyze it. This is the code used to bring our data into the experiment below.
 
-```
+```python
 from google.colab import files
 
 uploaded = files.upload()
@@ -47,7 +47,7 @@ position_value = np.mean(position) - position
 # Important Figures
 The third part of the first portion was to physically plot the first set of data that we have, which contains our graph and its changes in position and time through its oscillatory behavior in the graph.
 
-```
+```python
 plt.figure(figsize = (6,6))
 plt.plot(time,position_value,'k*')
 plt.xlabel('Time')
@@ -59,7 +59,7 @@ plt.show()
 
 Now that we have our original position/time plot, we can now estimate the amplitude and period of our motion below. We selected our values based on the graph's behavior and how large the amplitude spanned (as well as the duration of the period from trough to trough). We also needed to calculate our angular frequency (omega) from the value of our period, and all are shown below.
 
-```
+```python
 A = 0.1 # amplitude in m
 T = 1.25 # period in sec
 omega = (2*np.pi)/T
@@ -67,7 +67,7 @@ phi= 0.35
 ```
 
 Following this, we have to establish a new function that can plot our analytic solution (which runs through old code as well) by calling on new parameters for the amplitude and trough. From here, we also go on to plot this graph below with our analytic solution. 
-
+python
 ```
 def SHO(A, omega, phi, t):
   position = A * np.cos((omega*t)-phi)
@@ -86,7 +86,7 @@ plt.title("Mean Position v. Time with Analytic Solution")
 
 After we create our new plots, we now can calculate our spring constant and initial conditions. 
 
-```
+```python
 # calculate spring constant
 m = .100 #this value is in kg
 K = (omega**2)*m
@@ -103,7 +103,7 @@ print(f" Our initial velocity is {initial_velocity:.3f}")
 
 The first part of this lab was to code in a function that would calculate our acceleration values. We input our spring constant (k), our mass and the displacement we obtain from equilibrium; this will be done by using Hooke's law, and we return an acceleration value. 
 
-```
+```python
 def acceleration(k, m, dx):
   """
   description: This function is able to calculate the acceleration of our spring with our mass and displacement along with the spring constant.
@@ -121,7 +121,7 @@ def acceleration(k, m, dx):
 ```
 We then go on to make separate position and velocity arrays, which we need to initialize and then calculate them. The purpose of these is to set up empty arrays that we can pass our values through once we are able to determine our given values, which will be given directly to the inputs we have. For our initialize function, we pass through the initial position and velocity, maximum time and a time stop dt. We in return will get separate arrays for time, position and velocity. It is important to note that for our position and velocity arrays, we have two initial conditions; position[0] = x0, and velocity[0] = v0.
 
-```
+```python
 def initialize(x0, v0, tmax, dt):
   """
   description: initialize parameters into empty arrays for time, position, velocity
@@ -142,7 +142,8 @@ def initialize(x0, v0, tmax, dt):
   return time, position, velocity
 ```
 Next, we make a function to perform an Euler calculation for our arrays. We pass them through this function as inputs, and we also call on the amplitude, spring constant k, mass of the spring m, and a time stop dt for our inputs. We also bring back an old function that calculated the Single Harmonic Oscillator's position from the first part of the lab, using the equation for Harmonic motion. 
-```
+
+```python
 def calculate(time, position, velocity, A, k, m, dt):
   """
   description: Here, we want to calculate values for the time position and velocity arrays
@@ -167,9 +168,10 @@ def SHO_position(A, omega, phi, t):
   position = A * np.cos((omega*t)-phi)
   return position
 ```
+
 Following these two functions, we can now pull together our functions and call them to display the effects of Harmonic motion. We have two lines of plot for this graph; the first one is a position vs. time graph, and the second one that we have shows our analytic solution against time. The purpose of having these two separate graph lines is to see the differences of the SHO analytic position as opposed to the calculated position. Note that we recall x0 and vx0 from calculated values for the initial position and velocity for the last three cells at the end of the first lab. 
 
-```
+```python
 # define the values for the initial position and velocity
 # use the values you determined from Part 1
 x0 = 0.100
@@ -221,7 +223,7 @@ Next, we move on to the conservation of energy, where we focus on our total mech
 1. When looking at our Euler solution, it did not conserve energy at all. Rather, the energy began to increase exponentially in Joules as time passed on. 
 2. I do not think that the Euler approach is directly a good way to model oscillatory motion. This is because the amplitude that we observed before would consistently increase over time, which would not allow our Euler function to run properly if energy should be conserved.
 
-```
+```python
 energy = 0.5*m*(velocity**2) + 0.5*k*(position**2)
 
 plt.figure(figsize = (8,6))
@@ -240,7 +242,7 @@ The next segment of our lab is that we use the same calculate function that we h
 
 Below, we recall our calculate function by replicating it to our Euler-Cromer method, and we use the same function cell as well, but we modify this program to implement the Euler-Cromer method. 
 
-```
+```python
 # your euler_cromer_calculate
 
 def euler_cromer_calculate(time, position, velocity, A, k, m, dt):
@@ -302,7 +304,7 @@ analytic_solution = SHO_position(A, omega, phi, time)
 # Important Figures
 Now, we call in the final plot for our colab. We use a new energy vs. time for our Euler-Cromer solution, and we create a position vs. time graph for our position vs. time graph, and then a second line again for our analytic solution going against time. This graph is important because we are able to interpret the differences that occur between both plots for how the amplitude and modes vary between the two graphs.
 
-```
+```python
 energy = 0.5*m*(velocity**2) + 0.5*k*(position**2)
 
 
