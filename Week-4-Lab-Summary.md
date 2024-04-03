@@ -6,7 +6,7 @@ The first step of this lab was to incorporate a bit of Function practice. We mad
 
 <img width="176" alt="Screen Shot 2024-02-27 at 1 23 17 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/4ae76ca9-a282-4fa8-afbf-6c6032c1f074">
 
-```
+```python
 def calcgrade(grades,weights):
   """calculate weighted grade for course"""
   # convert input to arrays
@@ -31,7 +31,7 @@ print(f"my grade = {mygrade:.2f}")
 ```
 
 From here, we started to introduce the main point of this lab: modeling 2D projectile motion with Euler's method for air resistance. We start off by listing the given values of our cannon ball, known values and the initial velocity in the x and y directions.
-```
+```python
 # enter the mass, radius of cannon ball
 m = 10 # what is a good value for the mass of a cannon ball
 r = .2 #radius of cannon ball
@@ -54,7 +54,7 @@ v0y = v0*np.sin(theta0)
 dt = .1
 ```
 We also need to define our coefficient for air resistance, which is done below:
-```
+```python
 # calculate B2 here
 A = np.pi*r**2
 rho = 1.225 # density of air
@@ -64,7 +64,7 @@ print(f"The value of the air resistance is {B2:.6f} N")
 ```
 We now need to make two separate functions: one to calculate the x acceleration, and one to calculate teh y acceleration.
 
-```
+```python
 # write your function to calculate the horizontal acceleration
 def accel_x(vx, B2, m):
   if vx < 0:
@@ -86,7 +86,7 @@ We stop funning this calculation when we reach the final positional value of 0 i
 
 Below, we implement the code to call on our previous values to use Euler's method to get the proper position and velocity values. 
 
-```
+```python
 def calculate(x0,y0,v0x,v0y,dt,myB2,m):
   vx = [v0x]
   vy = [v0y]
@@ -106,7 +106,7 @@ def calculate(x0,y0,v0x,v0y,dt,myB2,m):
 
 Below, we call and run the code for our 2D motion plot, and we go far enough to make four separate plots. The first plot is x position vs. time, the second plot is y position vs. time, the third plot is the velocity in the x direction vs. time, and the fourth plot is the velocity in the y direction vs. time.
 
-```
+```python
 v_x,v_y,x,y,t = calculate(x0,y0,v0x,v0y,dt,myB2,m)
 print(x0,y0,v0x,v0y,dt,myB2,m)
 
@@ -141,7 +141,7 @@ plt.ylabel('velocity: y direction')
 # Important Figures
 The last figure we generate for this graph is the most important one, because this is where we see how the different starting angles can impact our x and y position. 
 
-```
+```python
 theta0_deg = np.arange(15,90,15)
 theta1 = np.radians(theta0_deg)
 plt.figure()
