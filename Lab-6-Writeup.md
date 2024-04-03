@@ -1,10 +1,11 @@
 # Goals
-The goal of this lab is to effectively model a planet that orbits a star. We start off with modeling Earth's orbital motion around the sun, and we later on present the code in such a way that we could adapt it for 2-body systems.
+For this lab, we discussed planetary motion and the orbital periods of it in relations to a star. Because it is the easiest case to study, we chose to model the motion of the Earth around the Sun; we use AU for the position values in both x and y directions, with time being modeled in years. As we progress through the lab, we expand our code so that it can model other two-body systems. To make this simple, we set the Sun fixed at the origin so that the Earth can revolve around it, allowing us to pick up on data points for position and velocity values. 
+
 
 # Overview
-After we import numpy and matplotlib, the first function we make is an initialize one that takes in the following inputs: x0, y0, v0x, v0y, tmax, and dt. This will create the number of time steps we need in empty arrays, and we can set the first values of each position and velocity array to given values. Following this, we then return (in order), our time array, the x&y position arrays, and then the x&y velocity arrays.
+After we import numpy and matplotlib, the first function we make is an initialize one that takes in the following inputs: x0, y0, v0x, v0y, tmax, and dt. This will create the number of time steps we need in empty arrays, and we can set the first values of each position and velocity array to given values. We do this for the initial conditions of the position and velocity for Earth and Jupiter (later on in the lab we use Jupiter as the additional planet in our system to model. Following this, we then return (in order), our time array, the x&y position arrays, and then the x&y velocity arrays.
 
-```
+```python
 # write your initialize function here
 def initialize(x0, y0, v0x, v0y, tmax, dt):
 
@@ -23,28 +24,29 @@ def initialize(x0, y0, v0x, v0y, tmax, dt):
   return time, x_position, y_position, x_velocity, y_velocity
 ```
 
-The next function we make is a distance function. This is in charge of calculating the distance from the Earth to the Sun based on the Earth's position. It is important to note that this distance is being defined as a radius due to Earth's orbital path, and that the units to express the distance in the x, y plane for this problem are defined as AU (astronomical units). We set our sun at the coordinates (x = 0, y = 0), which is based on the assumption that the Sun will not move. 
+The next function we make is a distance function. This is in charge of calculating the distance from the Earth to the Sun based on the Earth's position. It is important to note that this distance is being defined as a radius due to Earth's orbital path, and that the units to express the distance in the x, y plane for this problem are defined as AU (astronomical units). We set our sun at the coordinates (x = 0, y = 0), which is based on the assumption that the Sun will not move, which is true because the Earth is the one that orbitally revolves around it. 
 
-```
+```python
 def distance(x0, y0):
 
   r = np.sqrt(x0**2 + y0**2)
 
   return r
 ```
+
 The third function that we make here is our calculate function. Our inputs here are our time array, our x&y position arrays, our velocity in the x and y directions, our time step (dt), and the optional argument Cromer that has a default value of True. 
 
 Our function is responsible for three things: 
 
 a) calculating Vx, Vy, and time
 
-b) if our cromer value is True, we then use the Euler-Cromer method to calculate our x and y values
+b) using the Euler-Cromer method if we set our cromer value equal to True. If so, we then use this method for calculating the x and y values.
 
-c) if our cromer value is False, then we use the Euler method to calculate the x and y values.
+c) using the Euler method if we set our cromer value equal to False. If so, we then use this method for calculating the x and y values.
 
-We in return will get (in order) the time array, the x position array, the y position array, the Vx array, and the Vy array. 
+We in return will get (in order) the time array, the x position array, the y position array, the Vx array, and the Vy array. It is also important to note that we recall the masses of the two planetary bodies we are studying and the mass of the Sun. We set the radii of all three distances we are modeling in our calculate function, and make four velocity functions: two for the x position of Jupiter and the Earth in their orbits, and the other two for the y position of these orbits. 
 
-```
+```python
 # write your calculate function
 def calculate(time, x_position, y_position, x_velocity, y_velocity, dt, cromer = True):
 
@@ -71,7 +73,7 @@ def calculate(time, x_position, y_position, x_velocity, y_velocity, dt, cromer =
 
 Our last function that we have to make before the main part of our program is a make_plots function. The goal of this is to take in our time array, x&y position arrays, and x&y velocity arrays so that we can make three separate subplots; the first plot will contain our x&y position values to depict a circular orbital path. The second plot shows our time against the x and y position values as individual plot lines, and there is a plot to show how our radius value changes over time. The third plot we have is one for our velocity values and how they go against time (one for time vs. Vx, one for time vs. Vy), and a third plot for the magnitude of our velocity against time itself (the magnitude of velocity is equal to the square root of the sums of each directional velocity squared by itself). We do not get a return value for this function, as we are using it to make our plot for us.
 
-```
+```python
 # write your make_plots function here
 def make_plots(time, x_position, y_position, x_velocity, y_velocity):
 
@@ -103,9 +105,10 @@ def make_plots(time, x_position, y_position, x_velocity, y_velocity):
   plt.ylabel("Time (yr)")
   plt.legend()
 ```
-Below, we have our main function: this is the function that calls on all the inputs we have for our calculate function, but it does something different. After we load in the inputs we need, we call on the initialize, calculate and make_plots functions, where we return our time array, the x&y position array, and our x&y velocity array as well. 
 
-```
+Below, we have our main function: this is the function that calls on all the inputs we have for our calculate function, but it does something different. After we load in the inputs we need, we call on the initialize, calculate and make_plots functions, where we return our time array, the x&y position array, and our x&y velocity array as well. This is the bulk of the colab as we recall on the important functions that we have defined, and then we progress to graph the position and velocity values that we want to study. 
+
+```python
 
 def main(x0, y0, v0x, v0y, tmax, dt, cromer = True):
 
@@ -118,7 +121,7 @@ def main(x0, y0, v0x, v0y, tmax, dt, cromer = True):
 
 Now, we can actually run our program, and we define our initial position and velocity coordinates for the Earth, as well as our tmax and dt to generate our first set of graphs for our main function.
 
-```
+```python
 x0 = 1 # initial x position in AU
 y0 = 0 # initial y position in AU
 v0x = 0 # initial x velocity in AU/yr
@@ -133,6 +136,7 @@ time2, x_position2, y_position2, x_velocity2, y_velocity2 = main(x0, y0, v0x, v0
 ```
 <img width="765" alt="Screen Shot 2024-02-27 at 2 34 36 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/fa8c5ff7-79e9-400a-9134-dac52c2bec5d">
 
+
 Question 1
 
 Describe the Earth's orbit.  How does the radius change with time?  How does the magnitude of the velocity or speed change with time?
@@ -141,7 +145,8 @@ Describe the Earth's orbit.  How does the radius change with time?  How does the
 Earth's orbit is a circular motion around the Sun, with a force of gravitational attraction that is directed towards the center of the Sun based on Earth's position. The radius slightly varies over time due to how Earth's position in its orbit can change throughout the year, but there is small variations to its length, since this is only because of its orbit. The same can be said for the velocity magnitude, where it only slightly increases or decreases depending on how the Earth's location, and it can vary over time.
 
 As we want to modify the initial velocity of Earth to study its change and to infer how tmax could also vary, in the second graph we increase our initial velocity by one (as well as our tmax value to make a full orbit), and then we plot our values again.
-```
+
+```python
 x0 = 1 # initial x position in AU
 y0 = 0 # initial y position in AU
 v0x = 0 # initial x velocity in AU/yr
@@ -152,13 +157,16 @@ dt = 0.01 # time step in years
 
 # call main
 time2, x_position2, y_position2, x_velocity2, y_velocity2 = main(x0, y0, v0x, v0y, tmax, dt, cromer = True)
+
 ```
 
 <img width="766" alt="Screen Shot 2024-02-27 at 2 36 26 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/76087a94-7126-4c5f-90a8-8d169235544e">
+When we initially increase the time step, the wavelength increases, and we see only one period for the x and y direction as a measure of the position in AU. This means that we have less peaks and troughs for our data set. 
 
-We also repeat this step, but instead we decrease the initial velocity by 1 as opposed to increasing it. 
 
-```
+We also repeat this step, but instead we decrease the initial velocity by 1 as opposed to increasing it. As expected, this sets the wavelength back, but instead we see an increase in the amount of peaks and troughs that are displayed in the graph. 
+
+```python
 x0 = 1 # initial x position in AU
 y0 = 0 # initial y position in AU
 v0x = 0 # initial x velocity in AU/yr
@@ -194,7 +202,7 @@ I would agree that my data is indicative of Kepler's second law, because my grap
 
 After this portion, we want to test how stable our model is. For this reason, we focus on increasing the total time in our orbit to 2, 3 and 4 years.
 
-```
+```python
 x0 = 1 # initial x position in AU
 y0 = 0 # initial y position in AU
 v0x = 0 # initial x velocity in AU/yr
@@ -223,7 +231,7 @@ The orbits do stable once you go past tmax = 2, because this is when the points 
 
 Below, we want to incorporate the Euler method (as opposed to the Euler-Cromer method, which we have been previously using up to this point). We rerun our model, set tmax = 4 years, and study the differences in our graphs.
 
-```
+```python
 x0 = 1 # initial x position in AU
 y0 = 0 # initial y position in AU
 v0x = 0 # initial x velocity in AU/yr
@@ -265,7 +273,7 @@ Our last important figure is calling the function we have been using, but we wan
 
 <img width="130" alt="Screen Shot 2024-02-27 at 2 49 16 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/739ba832-a8e2-4ace-9448-59254aa31e79">
 
-```
+```python
 r = 1.52 # mars to earth distance
 T = 1.88219 # orbital period for Mars in days
 
@@ -280,3 +288,4 @@ time2, x_position2, y_position2, x_velocity2, y_velocity2 = main(x0, y0, v0x, v0
 ```
 <img width="765" alt="Screen Shot 2024-02-27 at 2 49 37 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/bfa80cd3-813b-49e1-9f34-d4fb076b7cb0">
 
+From this image, we can see that the x position and y position values are representative to that of cosine and sine waves, as exhibited by their behavior. The radius vs. time graph is shown as a nearly straight line, with a minute amplitude that carries it over one wavelength in the graph. As for the x and y velocity graphs, the x one is representative to that of a negative sine curve, while our y velocity graph displays the motion of a cosine curve. The same relation for the velocity magnitude over time is representative to that of the radius vs. time graph, except this one appears to be an inverse of the previous line. 
