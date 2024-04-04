@@ -271,3 +271,275 @@ Based off the frequency spectra, one can infer firstly that a trumpet is louder 
 
 
 <img width="367" alt="Screen Shot 2024-03-18 at 10 21 26 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/fb2a1378-d2ce-4cde-9ea6-37b089734fa1">
+
+
+In the second day of this lab, we were tasked with making our own individual discrete fourier transform based off the slides that we had. While start off by importing numpy and matplotlib, we also import fft and ifft to take these two transforms. Our DFT is made by setting a length of the array of the amplitudes for our transform at an even interval, and then we loop in two ranges: one where our N value (which is the length of the amplitude array) is divided by 2 then added to one, and then one where we just have N. In this double loop, we compute a new array term, allowing us to add to our coefficients and return a Fourier coefficient for our next plots. 
+
+```python
+# import pyplot and numpy
+import numpy as np
+from matplotlib import pyplot as plt
+# import fft and ifft from numpy.fft
+from numpy.fft import fft
+from numpy.fft import ifft
+```
+
+```python
+# your function here
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  from numpy import zeros
+  from cmath import exp,pi # complex math
+
+  # y is the input array of amplitude at discrete time intervals
+  N = len(y)
+
+  # array to store coefficients
+  c = np.zeros(N//2+1, complex)
+
+  # loop over frequencies ranging from 0, N/2 + 1
+
+  for n in range(N//2+1):
+    # loop in y array
+    # which effectively loops over time
+
+    for m in range(N):
+      # cmopute new term and add to coefficient
+      c[n] += y[m]*exp(-2j*pi*m*n/N)
+
+  return c
+```
+
+After setting this function up, we reuse the cosine function sumwave that we used in the first part of this lab and use the amplitudes for our DFT function. Pictured below is the three new cosine waves that we made and our sumwave.
+
+```python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {o}") # substitute o for j
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+plt.legend()
+```
+
+<img width="374" alt="Screen Shot 2024-04-04 at 12 14 30 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/04359ae7-cbd2-49e3-a3d9-0f00dce5445b">
+
+After making this plot, we want to pass our y array that we had from the function above into our DFT function. Following this, we use our new funtion and make a new ff function, which takes the output with np.fft.rfft. This is so that it accept all complex and real inputs, allowing us to plot the best graph that we can. 
+
+```python
+# pass your y array into your dft function
+func = dft(y)
+```
+
+```python
+# compare the output from your function with the output from np.fft.fft
+# plot the frequency spectrum for both
+ff = np.fft.rfft(y)
+
+plt.figure()
+plt.plot(func, 'k', lw=4, label = "Function output")
+plt.plot(ff, 'y', label = "FFT output")
+plt.xlabel("Frequency")
+plt.ylabel("Amplitude")
+plt.legend()
+plt.title("Fourier Transform and Function Outputs")
+```
+
+<img width="375" alt="Screen Shot 2024-04-04 at 12 20 20 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/e2bb2244-9881-4c57-86b7-cf97a0b103d5">
+
+Here, we can see that the two function and fft outputs are identical, with them matching the same high amplitude of over 35 at just below a frequency of 10, and then coinciding the same behavior at an amplitude of near zero as they reach the final frequency value of 50. 
+
+Next, we want to take the fft and ifft of our summed cosine wave. These two transforms are referred to as the forward and inverse Fourier transforms. While it does not matter which one is forward or inverse, if the forward transform is followed by a backwards transform, then we return to the original function. FFTs are excellent improvements in calculation efficiency that makes harder, more impractical tasks easier to handle, which we will use here to make our graph easier to plot and to produce a more accurate result. We take the output of our new inversed sumwave and go on to compare it to the original sumwave. 
+
+```python
+# your code here
+Y = np.fft.rfft(sumwave)
+ynew = np.fft.irfft(Y)
+
+# your plot here
+plt.plot(ynew)
+plt.plot(ynew, 'ko', lw = 3)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Inverse Fourier Transform of Output with Original Sumwave")
+```
+
+<img width="385" alt="Screen Shot 2024-04-04 at 12 28 01 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/4abb99f2-9f0d-4834-b53f-5fb6c4891e14">
+
+Here, we see that the data sets match with each other, as the inverse plots are set as points on the original sumwave. We get high amplitude points of 2 at 0 seconds, 50 seconds and 100 seconds, with cresdending amplitudes that rest at an amplitude value of 1.25 at 25 and 75 seconds. 
+
+Part three of this lab was filtering out noise from an audio signal. This was done by making a cosine function that used a frequency of 1 Hz, and then we call on two more cosine functions that use frequency values that are 10 and 15 times that of the original frequency. However, these two cosine values would have amplitude values that are 10 and 15 times lower than that of the original amplitude. We use a linspace of 0 to 4 to plot 100 terms, and then we see our plot.
+
+```python
+# Your code here to construct input signal
+time = np.linspace(0,4,100)
+input = 1*np.cos(time*2*np.pi) + 1/10*np.cos(time*2*10*np.pi) + 1/15*np.cos(time*2*15*np.pi)
+
+
+# plot the input signal
+plt.figure()
+plt.plot(time, input)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Cos Function with variable frequencies (1,10,15)")
+```
+
+<img width="384" alt="Screen Shot 2024-04-04 at 12 35 49 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/ea34ae3a-8905-4855-b769-7d223a19b829">
+
+After this, we make a filter_noise function that is responsible for taking the input wave and cleaning it to remove the audio signal from it. This is done by taking the fft of our y array, then we filter it to have a frequency that is equal to or greater than our maximum ff frequency. After this we filter the unnecessary noise out by taking the np.fft.irfft of our yfiltered wave, and then we plot our ff and ff_filtered waves against our frequency while returning the filtered noise. 
+
+Once this filter_noise function is finalized, we can plot a new figure below that has the filter (Original Solution) against time, and another plot that shows our input (Cleaned Solution) also against time. 
+
+```python
+def filter_noise(y,t,fmax=10):
+  # take the fft
+  ff = np.fft.rfft(y)
+  ff_filtered = ff.copy()
+  n=len(t)
+  TMAX = (t[1]-t[0])*(n-1)
+  df = 1/TMAX # this is the lowest frequency we can sample
+
+  frequency=np.arange(int(n/2)+1)*df
+  # filter noise - any frequencies above fmax
+  #for i in range(len(frequency)):
+  #  if frequency[i] >= fmax:
+  #    ff_filtered[i] = 0
+  ff_filtered[frequency >= fmax] = 0
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(ff_filtered)
+  # return results
+  plt.figure()
+  plt.plot(frequency,ff,'bo')
+  plt.plot(frequency,ff_filtered,'ks',markersize=14,mfc='None')
+  return yfiltered
+```
+
+```python
+filter = filter_noise(input, time)
+plt.figure()
+plt.plot(time,filter, label = "Original Solution")
+plt.plot(time,input, label = "Cleaned Solution")
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.legend(loc = "upper center")
+```
+
+This plot that we see here is responsible for taking the Fourier components of our original and cleaned signal.
+
+<img width="364" alt="Screen Shot 2024-04-04 at 12 40 29 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/a5f09df9-1535-4538-a6f9-25ac7cb9e9f5">
+
+This plot here shows our input and cleaned signals that are displayed against time and amplitude. Here we see that these solutions are near identical, yet the cleaned solution is able to touch all points of the amplitudes over time, and the original solution buffers and can go off the solution. 
+
+<img width="385" alt="Screen Shot 2024-04-04 at 12 43 39 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/e70e787f-a203-4915-8be5-ffc5e1ddfc71">
+
+
+The last part of this lab was reading in a wave file and analyzing it. We wanted to listen to the C4 note (which is 262 Hz) and download a couple of files for four different instruments: a trumpet, a violin, a flute and a piano. I did not fully complete this part of the lab as I was unable to add the noise into the wave file, but I did most of it to the best of my ability. First, we start off by importing Audio,display and importing the 5 musical files. 
+
+Here is where we import the Audio,Display and play our audio note file.
+```python
+from IPython.display import Audio,display
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+Audio(url=url)
+```
+
+Next, we want to download our wav files so that we can study them. 
+
+```python
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav -O pianoC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav -O trumpetC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav -O violinC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav -O fluteC4.wav
+```
+
+We use scipy.io.wavefile to read in our different files, then we go on to make a samplerate and signal for each instrument. The point of this is that we want to be able to study each instrument, so we do this so we can plot these notes with their amplitudes over time for each instrument with its input signal and then its fft spectrum. 
+
+```python
+from scipy.io import wavfile
+```
+
+```python
+samplerate, signal = wavfile.read('violinC4.wav')
+
+Audio(data=signal, rate=samplerate)
+```
+
+```python
+# here is an example of how to plot the violin data
+N = len(signal)
+T = 1/samplerate
+t = N/samplerate # length of recording
+t_array = np.arange(0,t,T)
+plt.plot(t_array,signal)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+```
+
+```python
+# compare all 4 audio files in one figure with 4 rows and 1 column
+plt.figure(figsize = (12,12))
+plt.subplot(4,1,1)
+plt.plot(t_array, signal)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Violin Graph")
+
+plt.subplot(4,1,2)
+samplerate_t,signal_t = wavfile.read('trumpetC4.wav')
+print(samplerate_t,len(signal_t))
+N1 = len(signal_t)
+T1 = 1/samplerate_t
+t1 = N1/samplerate_t # this is the length of our recording
+t_array_1 = np.arange(0,t1,T1)
+plt.plot(t_array_1,signal_t)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Trumpet Graph")
+
+plt.subplot(4,1,3)
+samplerate_p,signal_p = wavfile.read('pianoC4.wav')
+N2 = len(signal_p)
+T2 = 1/samplerate_p
+t2 = N2/samplerate_p
+t_array_2 = np.arange(0,t2,T2)
+plt.plot(t_array_2,signal_p)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Piano Graph")
+
+plt.subplot(4,1,4)
+samplerate_f,signal_f = wavfile.read('fluteC4.wav')
+N3 = len(signal_f)
+T3 = 1/samplerate_f
+t3 = N2/samplerate_f
+t_array_3 = np.arange(0,t3,T3)
+plt.plot(t_array_3,signal_f)
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Flute Graph")
+```
+
+Below is my plot for the input signals and fft spectrums for each instrument. While the violin reaches the highest amplitude (5000) in the input signals, it consistently varies over time. The piano input signal starts off high at an amplitude of 2500, but then gradually decreases to around 0 over 2.5 seconds. The trumpet starts off with a small amplitude, then rises to 2000 just before 1 second, and then it slowly decreases to around 1300 to around 7 seconds, before it hits zero at 8 seconds. The flute is the one that varies the most in its near oscillatory behavior as it consistently has peaks that reach 2000 over time but again fall short to values of 1500. As for the fft spectrum, the violin has the highest amplitude of 2e7 at around 250 seconds, where at this time the amplitude of the piano was 5e6, for the trumpet it was 2e6, and for the flutre it was around 6e6. The peaks for the intensity for the three remaining instruments were 5e6 for the piano (at 250 s), 6e6 for the trumper (both at 0 and 1000 s), and 1e7 for the flute at 500 s. 
+
+<img width="465" alt="Screen Shot 2024-04-04 at 12 52 13 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/bd7f1cba-2e35-4b17-9ced-e681b33d8560">
+
