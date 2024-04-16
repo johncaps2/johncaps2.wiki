@@ -121,8 +121,330 @@ plt.title("Mean Square Distance for Ensemble of Walkers")
 Below is the mean square distance graph for the large ensemble of walkers chosen. For our line of best fit, the best-fit function is: y = x +/- 0.82, which shows an evenly proportional linear trajectory, which is not exactly similar to the xsq_average for the amount of steps it takes. 
 
 
-
 <img width="383" alt="Screen Shot 2024-04-15 at 8 39 18 PM" src="https://github.com/johncaps2/johncaps2/assets/156860695/69e426cc-f43d-4591-8171-350238c19e95">
+
+The last part of the first section of this lab is trying to study the relationship between what the step size and slope of the line of best fit can be. For this, we repeat the x^2 calculation that we have set up for the xsq_sum values, but after we use different step sizes for each time we call our xsq_sum. 
+
+
+Below is our code that displays the steps taken to show how we adjusted each stepsize by increasing it to study the relationship between these values. We maintain the same amount of Nwalkers and Nsteps for each time we run the program, but we also set a new linspace from 0 to 100 with 100 values to allow our walkers to move in even increments of 1. For our second stepsize, we call on the code previously made for our xsq values along with the xsq_ave, but we simply increase the stepsize by an increment of 1. From here, we adjust the polynomial to our graph by using the new Nsteps1 that we made with our linspace along with a new line of best fit that takes the correct slope based on adjustments made to incorporate the new stepsize and Nsteps linspace range. These steps are easily repeatable for stepsizes of 3 and 4, where we can see that 
+while the code is very similar (with only adjustments made to the various polynomials and calling the slope to make a line of best fit with our new polyval), they all share a similar relationship: The slope is almost equal to the square of our stepsize used each time. We see this below in our table where we pull all of the slopes from printing them out, but we also can look at total positions for each steps in our subplots to see how these are proportional.
+
+
+```python
+# Your code here
+Nwalkers = 500
+Nsteps = 100
+Nsteps1 = np.linspace(0,100,100)
+# array for x^2 values
+xsq_sum = np.zeros(Nsteps)
+# loop to call function 500 times
+for i in range(Nwalkers):
+  walk = randomwalker(Nsteps=100,stepsize=2)
+  xsq=walk**2 #squares the walk command
+
+  xsq_sum = xsq+xsq_sum
+xsq_ave = xsq_sum/Nwalkers
+
+plt.figure()
+plt.plot(Nsteps1,xsq_ave,'b^',label='Walkers Steps')
+plt.xlabel('Steps Taken')
+plt.ylabel('Position after each step')
+
+# polynomial to the data graph
+C1 = np.polyfit(Nsteps1,xsq_ave,1)
+yfit = np.polyval(C1,Nsteps1)
+# plot the best fit polynomial with the data
+plt.plot(yfit,'m-', label=f'y={C1[0]:.2f}x+{C1[1]:.2f}',markersize=12)
+plt.title('Step size of 2')
+plt.legend()
+
+
+
+# Repeat for stepsize of 3
+Nwalkers = 500
+Nsteps = 100
+# array for x^2 values
+xsq_sum = np.zeros(Nsteps)
+# loop to call function 500 times
+for i in range(Nwalkers):
+  walk = randomwalker(Nsteps=100,stepsize=3)
+  xsq=walk**2 #squares the walk command
+
+  xsq_sum = xsq+xsq_sum
+xsq_ave = xsq_sum/Nwalkers
+
+plt.figure()
+plt.plot(Nsteps1,xsq_ave,'b^',label='Walkers Steps')
+plt.xlabel('Steps Taken')
+plt.ylabel('Position after each step')
+
+# polynomial to the data graph
+C2 = np.polyfit(Nsteps1,xsq_ave,1)
+yfit = np.polyval(C2,Nsteps1)
+# plot the best fit polynomial with the data
+plt.plot(yfit,'m-', label=f'y={C2[0]:.2f}x+{C2[1]:.2f}',markersize=12)
+plt.title('Step size of 3')
+plt.legend()
+
+
+# Repeat for stepsize of 4
+Nwalkers = 500
+Nsteps = 100
+# array for x^2 values
+xsq_sum = np.zeros(Nsteps)
+# loop to call function 500 times
+for i in range(Nwalkers):
+  walk = randomwalker(Nsteps=100,stepsize=4)
+  xsq=walk**2 #squares the walk command
+
+  xsq_sum = xsq+xsq_sum
+xsq_ave = xsq_sum/Nwalkers
+
+plt.figure()
+plt.plot(Nsteps1,xsq_ave,'b^',label='Walkers Steps')
+plt.xlabel('Steps Taken')
+plt.ylabel('Position after each step')
+
+# polynomial to the data graph
+C3 = np.polyfit(Nsteps1,xsq_ave,1)
+yfit = np.polyval(C3,Nsteps1)
+# plot the best fit polynomial with the data
+plt.plot(yfit,'m-', label=f'y={C3[0]:.2f}x+{C3[1]:.2f}',markersize=12)
+plt.title('Step size of 4')
+plt.legend()
+print(C[0])
+print(C1[0])
+print(C2[0])
+print(C3[0])
+```
+
+
+Below is the first part of the subplot graph with a stepsize of 2. This shows a near proportional slope that is close to 2 squared, and the maximum vertical position attainable is close to that of 20 squared (400 steps), showing another proportional relationship to keep in mine. It also displays the amount of steps that the walkers take along with a line of best fit that is y = 4x + 4.43.
+
+<img width="286" alt="Screen Shot 2024-04-16 at 10 19 16 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/af8811b2-b536-4b97-9369-26dbfc646801">
+
+
+Below is the second part of the subplot graph with a stepsize of 3. This shows a near proportional slope that is close to 3 squared, and the maximum vertical position attainable is close to that of 30 squared (close to 900 steps), showing another proportional relationship to keep in mine. It also displays the amount of steps that the walkers take along with a line of best fit that is y = 9.08x +/- 1.96.
+
+
+<img width="286" alt="Screen Shot 2024-04-16 at 10 25 50 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/a6262769-e277-4260-8c07-cb7b688d52a7">
+
+
+Below is the last part of the subplot graph with a stepsize of 4. This shows a near proportional slope that is close to 4 squared, and the maximum vertical position attainable is close to that of 40 squared (close to 1600 steps), showing another proportional relationship to keep in mine. It also displays the amount of steps that the walkers take along with a line of best fit that is y = 17.07x +/- 17.48.
+
+<img width="290" alt="Screen Shot 2024-04-16 at 10 26 54 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/0961603b-c091-4aae-9b9b-b87d4d1a82b0">
+
+
+
+Responses to 1d Questions: 
+
+1) What is the general relation between the slope and the step size?
+
+As the step size begins to increase, we see that our slope values are nearly identical to the squares of our stepsizes (or at least showing somewhat similar values). For the first stepsize we have a slope of 1.0562, which is close to the square of 1. For the second stepsize of 2, we have a slope of 4.0012, which is close to the square of 2. For the third stepsize, we have a slope of 9.0781, which is slightly greater than the square of 3. For the fourth stepsize, we have a slope of 17.0685, which is slightly greater than the square of 4.
+
+2) How does the root-mean-square distance √⟨𝑥2⟩ scale with time?
+
+
+For the root-mean-square distance, we see that it holds a linear slope that nearly is identical to our line of best fit that we created. The mean square distance plotline was created by taking the quotient of the sum of our squared x values by the amount of Walkers that we had. I made the line of best fit by np.arange of the length of our first line, then set two polyvals (C,y) to call our previous values that were important to our xsq_average, which were xvar and xsq_average. When looking at the line of best fit generated, it holds a straight, increasing linear line that has a slope of 1. As our stepsize increases, the xsq_average line varies with the amount of steps that it takes, which is why there are alterations to the graph that stray off a directly linear plot. This is not the case for our line of best fit, as we see an evenly proportional graphline that displays a ratio of 1 for the number of steps to the average square distance.
+
+
+The second part of this lab was recreating the randomwalk that we made, but instead we now incorporate two dimensions, so the walker can move in any x and y direction with an even unit length. As previously touched upon, the walker can freely move up or right (which would be positive values), and down or left (which would be negative moves). I were able to show that with an initial stepsize to 1 and using a initial length of 10, this graph would be contained in a region from 0-10 for x/y values and the graph would operate by passing out a random path. For the ranges of our x and y values, I started these off by passing in np.zeros with our set amount of steps, and setting the initial x and y values to be half the maximum length to constrict our graph. To ensure that our 2d walk had our radius squared proportional to our timestep, I step up a test function for our x and y values that we pulled from our randomwalker with a stepsize of 20. I then took the arrays of these test values and then took the displacement of them, which was the sum of the x_values squared and the y_values squared. This provided a relation that was proportional for the x and y values I received.
+
+Before we get into the code, here is a quick snapshot that shows the relationship between the step size and each best-fit slope. It is clear that the slope is a near perfect square of the step size for each value taken. 
+
+
+<img width="79" alt="Screen Shot 2024-04-16 at 10 46 09 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/5e931d3d-976e-4bf4-a002-ecf988de45a0">
+
+
+Below is the code for our randomwalker2d function, where we confine the box made to half the total length in each coordinate direction and account for the x and y values for their new direction steps based on the direction taken. 
+
+```python
+# write a function randomwalker2d here
+def randomwalker2d(Nsteps=100,stepsize=1, L = 10):
+  x = np.zeros(Nsteps)
+  y = np.zeros(Nsteps)
+  x[0] = L // 2
+  y[0] = L // 2
+
+  for i in range(1,Nsteps):
+    direction = np.random.random()*2*np.pi
+    xnew = x[i-1] + stepsize*np.cos(direction)
+    ynew = y[i-1] + stepsize*np.sin(direction)
+
+    x[i] = xnew
+    y[i] = ynew
+
+  return x,y
+```
+
+```python
+# create a test for your randomwalker2d function and plot the resulting (x,y) positions
+x, y = randomwalker2d()
+plt.plot(x,y)
+plt.xlabel('x direction steps')
+plt.ylabel('y direction steps')
+plt.title('RandomWalk 2D')
+```
+
+Here is the test plot created to simulate the random steps taken in 2 directions. The walker here as seen starts out by taking random steps from the initial point of (5,5) on the graph, and moves in random directions, ending up at a value close to that of (11,11). 
+
+
+<img width="376" alt="Screen Shot 2024-04-16 at 10 37 51 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/a097bebd-1c61-4ec5-9473-7273c4659d3f">
+
+
+Lastly in this section, I have to assess how the randomwalker in 2d (r^2) scales with the amount of steps taken, similarly to how I did so in part 1. This is done by setting a linspace from 1 to 20 with 20 increments to account for even unit length movements, setting xTest and yTest values equivalent to that of an input step of 20, and then creating individual arrays for each of the x_values and y_values. Form here, I took the displacement squared by summing up the x_values that were squared along with the y_values that were squared, and then printed this value to show that for each step, a displacement value was taken that was proportional to the steps taken with values similar to r^2. 
+
+
+```python
+# determine how <r^2> scales with the number of steps, as we did in Part 1
+stepNum = np.linspace(1,20,20)
+xTest,yTest = randomwalker2d(20)
+x_values = np.array(xTest)
+y_values = np.array(yTest)
+displacement_squared = x_values**2 + y_values**2
+print(displacement_squared)
+```
+
+
+<img width="409" alt="Screen Shot 2024-04-16 at 10 44 46 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/1bc773e7-aa73-4f36-9a4e-9680013e4ba9">
+
+
+The third part of this lab was simulating the motion of a particle in a gas as it bounces around and collides with multiple random gas molecules, producing a series of random collisions. I adapted the program from Part two but set the box to have limits with a total length of 10, and confined the box max dimensions to half of the total length in each direction. The gas particle here will move in random directions and bounce all around the region; for this reason, I had to incorporate a random direction if the particle would appear to bounce off of the graph and stay hidden. This instead would result in the particle bouncing back in to the plot and choosing a random direction to say visible. This was done by setting a while loop that stated if the particle exceeded the length of either the x or y maximum limit, it would choose a new direction to move in proportional to the stepsize for a random number in either the x or y direction that would get multiplied by a random number for a cos (x value change) number or a sin (y value change) number. 
+
+```python
+# Your code here
+def randomBrownian(Nsteps=100,stepsize=1, Length=10):
+  x = np.zeros(Nsteps)
+  y = np.zeros(Nsteps)
+  x[0] = Length//2
+  y[0] = Length//2
+  for i in range(1,Nsteps):
+    direction = np.random.random()*2*np.pi
+    xnew = x[i-1] + stepsize*np.cos(direction)
+    ynew = y[i-1] + stepsize*np.sin(direction)
+
+    # check if particle will hit the edge of the box to pick new direction
+    # divide by 2 to make sure it doesn't go off graph
+    while abs(xnew) >= Length / 2 or abs(ynew) >= Length / 2:
+      direction = np.random.random()*2*np.pi
+      xnew = x[i-1] + stepsize*np.cos(direction)
+      ynew = y[i-1] + stepsize*np.sin(direction)
+
+
+    x[i] = xnew
+    y[i] = ynew
+
+  return x,y
+```
+
+```python
+# plot the (x,y) position of the particle using 100 steps
+xBrownian, yBrownian = randomBrownian(Nsteps=100,stepsize=1, Length=10)
+plt.figure()
+plt.plot(xBrownian, yBrownian, 'r-', label = "Motion of a particle (100 steps)")
+plt.title("Particle motion under Random collisions (100 steps)")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.legend()
+```
+
+Below is the plot of our particle that moves under random collisions with 100 steps. This particle starts off at the origin and ends up at a value close to (5,4). 
+
+
+<img width="377" alt="Screen Shot 2024-04-16 at 10 56 37 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/55c51b57-bae3-4826-a719-34949081e1f5">
+
+Below is the plot of our particle that moves under random collisions with 1000 steps. The code for this plot is nearly identical to that of the previous step, but we increase the step size by a factor of 10 here. This produces a much more complicated graph for the motion as it has much more particles to move around and collide with. Here is the code that supplements this as well as a graph displaying this Brownian motion. 
+
+```python
+# plot the (x,y) position of the particle using 1000 steps
+xBrownian, yBrownian = randomBrownian(Nsteps=1000,stepsize=1, Length=10)
+plt.figure()
+plt.plot(xBrownian, yBrownian, 'b-', label = "Motion of a particle (1000 steps)")
+plt.title("Particle motion under Random collisions")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.legend(loc = 'upper left')
+```
+
+<img width="378" alt="Screen Shot 2024-04-16 at 11 00 50 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/ab87f1f7-9cec-4dd2-96f4-63cf648d98e7">
 
 
 # Important Figures
+
+The final section of this lab is animating the motion of this particle in the gas! This was done firstly by importing two animation functions that allow us to apply our function to be visually studied so we can see the particle's physical motion. After this, I had to call on the randomBrownian function made to assign 100 nsteps and a length of 10 that we can use to have the particle move for a longer period of time. From here, I created an empty point and a line that would show how the gas particle moved, but also the directions it took and to illuminate the pathway it took. When finished running this cell, I can see where the particle starts off but also how it moves randomly in this defined region. 
+
+
+```python
+from matplotlib.animation import FuncAnimation
+from matplotlib import rc
+```
+
+```python
+# ANIMATION CODE
+# number of steps of random walker
+nsteps = 100
+print(f"Our animation will have {nsteps} timesteps")
+L = 10 # length of the box that the particle is in
+
+
+# call your random walker function to get the
+# x and y positions
+
+# pass in the length of the box L and the number of steps nsteps
+xrand, yrand = randomBrownian(Nsteps = nsteps, Length = L)
+
+fig = plt.figure()
+# set the range of our axes to the size of the box
+ax = plt.axes(xlim=(0, L), ylim=(0,L))
+
+
+# We also need to create an empty point that we'll draw into each frame
+# This looks weird but it's just a regular plot...with no data in it!
+point, = ax.plot([], [], 'ro', markersize=20)
+line, = ax.plot([], [], 'b-', lw = 3)
+
+# We need an initialization function that empties the point at the start
+# of the animation
+#
+# These initialization routines are fairly common in other programs and
+# routines.
+#
+# Note that all this is doing is emptying out the data!
+def init():
+    point.set_data([], [])
+    line.set_data([], [])
+    return point, line,
+
+# Now we need an animate function that takes in the step number
+# and sets the values for the points
+def animate(i):
+    xpos = xrand[i]
+    ypos = yrand[i]
+    point.set_data(xpos, ypos)
+    line.set_data(xrand[0:i],yrand[0:i])
+    return point, line,
+
+# Note that the number of frames is the number of steps here, though it doesn't have to be
+# interval is the time in milliseconds between frames
+# blit is whether or not to *only* draw the new stuff, see what happens when it's False
+anim_walker = FuncAnimation(fig, animate, init_func=init,
+                               frames=nsteps, interval=100, blit=True)
+
+# We need this so it doesn't draw an extra figure
+plt.close()
+```
+
+```python
+# Run the animation here
+rc('animation', html='jshtml')
+anim_walker
+```
+
+Here are two snapshots of the Brownian particle: one where it starts off in the center of the frame, and another that shows its final motion at the end of the animation, where it is clear how the particle moved throughout the plane. Notice that instead of traveling off screen, the particle simply bounces around and finds a way to move in a random direction to stay in the animation region. 
+
+
+<img width="428" alt="Screen Shot 2024-04-16 at 11 08 37 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/ceec4d10-3e47-4db5-a4bb-c7726dde1b62">
+
+
+<img width="431" alt="Screen Shot 2024-04-16 at 11 08 56 AM" src="https://github.com/johncaps2/johncaps2/assets/156860695/1af8236e-9ff6-48c1-b897-eeae530aa672">
+
